@@ -6,12 +6,18 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Dashboard from "@/pages/dashboard";
 import Onboarding from "@/pages/onboarding";
+import Projects from "@/pages/projects";
+import ProgressPage from "@/pages/progress";
+import Settings from "@/pages/settings";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Dashboard} />
       <Route path="/onboarding" component={Onboarding} />
+      <Route path="/projects" component={Projects} />
+      <Route path="/progress" component={ProgressPage} />
+      <Route path="/settings" component={Settings} />
       <Route component={NotFound} />
     </Switch>
   );
