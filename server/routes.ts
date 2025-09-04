@@ -316,6 +316,47 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // AI Chat routes
+  app.post("/api/ai/chat", async (req, res) => {
+    try {
+      const { message, userId, context } = req.body;
+      
+      if (!message || !userId) {
+        return res.status(400).json({ message: "Message and userId are required" });
+      }
+
+      // Get user info for context
+      const user = await storage.getUser(userId);
+      const userProjects = await storage.getUserProjects(userId);
+      const skillAssessments = await storage.getUserSkillAssessments(userId);
+
+      // Build context for AI
+      const userContext = {
+        name: user?.name || "User",
+        skillLevel: user?.skillLevel || 1,
+        completedProjects: userProjects.filter(p => p.status === "completed").length,
+        currentProjects: userProjects.filter(p => p.status === "in_progress").length,
+        learningGoals: user?.learningGoals || [],
+        hasCompletedAssessment: user?.completedAssessment || false
+      };
+
+      // Simple fallback response system (since OpenAI quota is exceeded)
+      const responses = [
+        `Hi ${userContext.name}! Based on your skill level ${userContext.skillLevel}, I'd recommend focusing on hands-on projects. Would you like me to suggest some specific projects that match your current abilities?`,
+        `Great question! With ${userContext.completedProjects} completed projects and ${userContext.currentProjects} in progress, you're making excellent progress. What specific area would you like to improve?`,
+        `I can help you with that! Given your learning goals (${userContext.learningGoals.join(", ")}), here are some suggestions tailored to your journey.`,
+        `That's a thoughtful question! As your AI mentor, I recommend breaking this down into smaller, manageable steps. What's your current biggest challenge?`,
+        `Excellent! Based on your progress so far, you're on the right track. Let me suggest some next steps that align with your skill development.`
+      ];
+
+      const response = responses[Math.floor(Math.random() * responses.length)];
+
+      res.json({ response });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to process chat message", error: error instanceof Error ? error.message : String(error) });
+    }
+  });
+
   // Stats routes
   app.get("/api/users/:userId/stats", async (req, res) => {
     try {

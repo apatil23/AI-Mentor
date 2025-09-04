@@ -1,7 +1,13 @@
+import { useState } from "react";
 import { useLocation } from "wouter";
+import AIChatModal from "@/components/ai-chat/ai-chat-modal";
 
 export default function Sidebar() {
   const [location, setLocation] = useLocation();
+  const [isChatOpen, setIsChatOpen] = useState(false);
+  
+  // Mock user ID for demo - in real app this would come from auth context
+  const userId = "demo-user-id";
 
   const navItems = [
     { icon: "fas fa-home", label: "Dashboard", path: "/" },
@@ -45,12 +51,19 @@ export default function Sidebar() {
           </div>
           <p className="text-xs text-muted-foreground mb-3">Need help with your learning path?</p>
           <button 
+            onClick={() => setIsChatOpen(true)}
             className="w-full bg-primary text-primary-foreground px-3 py-1.5 rounded-md text-sm hover:opacity-90 transition-opacity"
             data-testid="button-chat-ai"
           >
             Chat with AI
           </button>
         </div>
+        
+        <AIChatModal 
+          isOpen={isChatOpen}
+          onClose={() => setIsChatOpen(false)}
+          userId={userId}
+        />
       </div>
     </aside>
   );
