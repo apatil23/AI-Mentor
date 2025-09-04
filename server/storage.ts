@@ -55,8 +55,9 @@ export class MemStorage implements IStorage {
     this.skillAssessments = new Map();
     this.recommendations = new Map();
     
-    // Initialize with sample projects
+    // Initialize with sample projects and demo user
     this.initializeSampleProjects();
+    this.initializeDemoUser();
   }
 
   private initializeSampleProjects() {
@@ -128,6 +129,23 @@ export class MemStorage implements IStorage {
     });
   }
 
+  private initializeDemoUser() {
+    // Create demo user for the application
+    const demoUser: User = {
+      id: "demo-user-id",
+      username: "demo_user",
+      password: "demo123",
+      name: "Demo User", 
+      email: "demo@example.com",
+      skillLevel: 2,
+      learningGoals: ["Frontend Development", "JavaScript", "React"],
+      completedAssessment: false,
+      createdAt: new Date()
+    };
+    
+    this.users.set("demo-user-id", demoUser);
+  }
+
   // Users
   async getUser(id: string): Promise<User | undefined> {
     return this.users.get(id);
@@ -146,6 +164,9 @@ export class MemStorage implements IStorage {
     const user: User = { 
       ...insertUser, 
       id,
+      skillLevel: insertUser.skillLevel ?? 1,
+      learningGoals: insertUser.learningGoals ?? [],
+      completedAssessment: insertUser.completedAssessment ?? false,
       createdAt: new Date()
     };
     this.users.set(id, user);
@@ -172,7 +193,11 @@ export class MemStorage implements IStorage {
 
   async createProject(insertProject: InsertProject): Promise<Project> {
     const id = randomUUID();
-    const project: Project = { ...insertProject, id };
+    const project: Project = { 
+      ...insertProject, 
+      id,
+      prerequisites: insertProject.prerequisites ?? []
+    };
     this.projects.set(id, project);
     return project;
   }
@@ -193,6 +218,10 @@ export class MemStorage implements IStorage {
     const userProject: UserProject = { 
       ...insertUserProject, 
       id,
+      status: insertUserProject.status ?? "not_started",
+      progress: insertUserProject.progress ?? 0,
+      startedAt: insertUserProject.startedAt ?? null,
+      completedAt: insertUserProject.completedAt ?? null,
       createdAt: new Date()
     };
     this.userProjects.set(id, userProject);
@@ -218,6 +247,7 @@ export class MemStorage implements IStorage {
     const assessment: SkillAssessment = { 
       ...insertAssessment, 
       id,
+      confidence: insertAssessment.confidence ?? null,
       createdAt: new Date()
     };
     this.skillAssessments.set(id, assessment);
@@ -234,6 +264,7 @@ export class MemStorage implements IStorage {
     const recommendation: Recommendation = { 
       ...insertRecommendation, 
       id,
+      reasoning: insertRecommendation.reasoning ?? null,
       createdAt: new Date()
     };
     this.recommendations.set(id, recommendation);

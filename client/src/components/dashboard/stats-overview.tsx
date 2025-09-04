@@ -6,7 +6,7 @@ interface StatsOverviewProps {
 }
 
 export default function StatsOverview({ userId }: StatsOverviewProps) {
-  const { data: stats } = useQuery({
+  const { data: stats } = useQuery<any>({
     queryKey: ["/api/users", userId, "stats"],
   });
 

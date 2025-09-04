@@ -10,7 +10,7 @@ export default function Dashboard() {
   // Mock user ID for demo - in real app this would come from auth context
   const userId = "demo-user-id";
 
-  const { data: user } = useQuery({
+  const { data: user } = useQuery<any>({
     queryKey: ["/api/users", userId],
   });
 

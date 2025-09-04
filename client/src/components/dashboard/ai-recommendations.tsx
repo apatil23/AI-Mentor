@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import ProjectCard from "@/components/project/project-card";
-import ProjectModal from "@/components/project/project-modal";
+import ProjectModal from "../project/project-modal";
 
 interface AIRecommendationsProps {
   userId: string;

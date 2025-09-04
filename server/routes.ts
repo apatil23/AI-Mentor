@@ -25,7 +25,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const user = await storage.createUser(userData);
       res.json({ user: { id: user.id, name: user.name, email: user.email } });
     } catch (error) {
-      res.status(400).json({ message: "Invalid user data", error: error.message });
+      res.status(400).json({ message: "Invalid user data", error: error instanceof Error ? error.message : String(error) });
     }
   });
 
@@ -44,7 +44,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       res.json({ user: { id: user.id, name: user.name, email: user.email } });
     } catch (error) {
-      res.status(500).json({ message: "Login failed", error: error.message });
+      res.status(500).json({ message: "Login failed", error: error instanceof Error ? error.message : String(error) });
     }
   });
 
@@ -60,7 +60,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { password, ...userWithoutPassword } = user;
       res.json(userWithoutPassword);
     } catch (error) {
-      res.status(500).json({ message: "Failed to fetch user", error: error.message });
+      res.status(500).json({ message: "Failed to fetch user", error: error instanceof Error ? error.message : String(error) });
     }
   });
 
@@ -76,7 +76,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const { password, ...userWithoutPassword } = user;
       res.json(userWithoutPassword);
     } catch (error) {
-      res.status(500).json({ message: "Failed to update user", error: error.message });
+      res.status(500).json({ message: "Failed to update user", error: error instanceof Error ? error.message : String(error) });
     }
   });
 
@@ -86,7 +86,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const projects = await storage.getAllProjects();
       res.json(projects);
     } catch (error) {
-      res.status(500).json({ message: "Failed to fetch projects", error: error.message });
+      res.status(500).json({ message: "Failed to fetch projects", error: error instanceof Error ? error.message : String(error) });
     }
   });
 
@@ -98,7 +98,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       res.json(project);
     } catch (error) {
-      res.status(500).json({ message: "Failed to fetch project", error: error.message });
+      res.status(500).json({ message: "Failed to fetch project", error: error instanceof Error ? error.message : String(error) });
     }
   });
 
@@ -120,7 +120,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(enrichedProjects);
     } catch (error) {
-      res.status(500).json({ message: "Failed to fetch user projects", error: error.message });
+      res.status(500).json({ message: "Failed to fetch user projects", error: error instanceof Error ? error.message : String(error) });
     }
   });
 
@@ -144,7 +144,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(userProject);
     } catch (error) {
-      res.status(400).json({ message: "Failed to create user project", error: error.message });
+      res.status(400).json({ message: "Failed to create user project", error: error instanceof Error ? error.message : String(error) });
     }
   });
 
@@ -164,7 +164,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(userProject);
     } catch (error) {
-      res.status(500).json({ message: "Failed to update user project", error: error.message });
+      res.status(500).json({ message: "Failed to update user project", error: error instanceof Error ? error.message : String(error) });
     }
   });
 
@@ -221,7 +221,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(questions);
     } catch (error) {
-      res.status(500).json({ message: "Failed to fetch assessment questions", error: error.message });
+      res.status(500).json({ message: "Failed to fetch assessment questions", error: error instanceof Error ? error.message : String(error) });
     }
   });
 
@@ -257,7 +257,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       res.json(results);
     } catch (error) {
-      res.status(400).json({ message: "Failed to save assessments", error: error.message });
+      res.status(400).json({ message: "Failed to save assessments", error: error instanceof Error ? error.message : String(error) });
     }
   });
 
@@ -266,7 +266,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const assessments = await storage.getUserSkillAssessments(req.params.userId);
       res.json(assessments);
     } catch (error) {
-      res.status(500).json({ message: "Failed to fetch assessments", error: error.message });
+      res.status(500).json({ message: "Failed to fetch assessments", error: error instanceof Error ? error.message : String(error) });
     }
   });
 
@@ -288,7 +288,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(enrichedRecommendations);
     } catch (error) {
-      res.status(500).json({ message: "Failed to fetch recommendations", error: error.message });
+      res.status(500).json({ message: "Failed to fetch recommendations", error: error instanceof Error ? error.message : String(error) });
     }
   });
 
@@ -312,7 +312,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       res.json(enrichedRecommendations);
     } catch (error) {
-      res.status(500).json({ message: "Failed to refresh recommendations", error: error.message });
+      res.status(500).json({ message: "Failed to refresh recommendations", error: error instanceof Error ? error.message : String(error) });
     }
   });
 
@@ -344,7 +344,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         totalProjects: userProjects.length
       });
     } catch (error) {
-      res.status(500).json({ message: "Failed to fetch user stats", error: error.message });
+      res.status(500).json({ message: "Failed to fetch user stats", error: error instanceof Error ? error.message : String(error) });
     }
   });
 
