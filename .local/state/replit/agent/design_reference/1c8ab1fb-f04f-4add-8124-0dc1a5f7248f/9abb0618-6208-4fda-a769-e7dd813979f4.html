@@ -1,0 +1,616 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnCraft - AI-Powered Project Learning Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["var(--font-sans)"],
+                }
+            },
+        }
+    };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --background: hsl(210 40% 98%);
+            --foreground: hsl(222.2 84% 4.9%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222.2 84% 4.9%);
+            --popover: hsl(0 0% 100%);
+            --popover-foreground: hsl(222.2 84% 4.9%);
+            --primary: hsl(221.2 83.2% 53.3%);
+            --primary-foreground: hsl(210 40% 98%);
+            --secondary: hsl(210 40% 96%);
+            --secondary-foreground: hsl(222.2 84% 4.9%);
+            --muted: hsl(210 40% 96%);
+            --muted-foreground: hsl(215.4 16.3% 46.9%);
+            --accent: hsl(43 96% 56%);
+            --accent-foreground: hsl(222.2 84% 4.9%);
+            --destructive: hsl(0 84.2% 60.2%);
+            --destructive-foreground: hsl(210 40% 98%);
+            --border: hsl(214.3 31.8% 91.4%);
+            --input: hsl(214.3 31.8% 91.4%);
+            --ring: hsl(221.2 83.2% 53.3%);
+            --radius: 0.75rem;
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        
+        body {
+            font-family: var(--font-sans);
+        }
+        
+        .ai-badge {
+            background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+        }
+        
+        .skill-tag {
+            background: linear-gradient(135deg, hsl(var(--muted)) 0%, hsl(var(--secondary)) 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground min-h-screen">
+    <!-- @COMPONENT: MainLayout -->
+    <div class="flex min-h-screen">
+        <!-- @COMPONENT: Sidebar -->
+        <aside class="w-64 bg-card border-r border-border fixed left-0 top-0 h-full">
+            <div class="p-6">
+                <div class="flex items-center space-x-2 mb-8">
+                    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-graduation-cap text-primary-foreground text-lg"></i>
+                    </div>
+                    <h1 class="text-xl font-bold text-foreground">LearnCraft</h1>
+                </div>
+                
+                <nav class="space-y-2">
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 rounded-lg bg-primary text-primary-foreground">
+                        <i class="fas fa-home w-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+                        <i class="fas fa-project-diagram w-5"></i>
+                        <span>My Projects</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+                        <i class="fas fa-chart-line w-5"></i>
+                        <span>Progress</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 px-3 py-2 rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
+                        <i class="fas fa-cog w-5"></i>
+                        <span>Settings</span>
+                    </a>
+                </nav>
+                
+                <div class="mt-8 p-4 bg-muted rounded-lg">
+                    <div class="flex items-center space-x-2 mb-2">
+                        <i class="fas fa-robot text-accent"></i>
+                        <span class="text-sm font-medium">AI Assistant</span>
+                    </div>
+                    <p class="text-xs text-muted-foreground mb-3">Need help with your learning path?</p>
+                    <button class="w-full bg-primary text-primary-foreground px-3 py-1.5 rounded-md text-sm hover:opacity-90 transition-opacity">
+                        Chat with AI
+                    </button>
+                </div>
+            </div>
+        </aside>
+        <!-- @END_COMPONENT: Sidebar -->
+
+        <!-- @COMPONENT: MainContent -->
+        <main class="ml-64 flex-1 p-8">
+            <!-- @COMPONENT: Header -->
+            <header class="flex items-center justify-between mb-8">
+                <div>
+                    <h2 class="text-3xl font-bold text-foreground">Welcome back, <span data-bind="user.name">Alex</span>!</h2>
+                    <p class="text-muted-foreground mt-1">Continue your learning journey with AI-curated projects</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 rounded-lg border border-border hover:bg-muted transition-colors">
+                        <i class="fas fa-bell text-muted-foreground"></i>
+                    </button>
+                    <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
+                        <span class="text-primary-foreground font-medium" data-bind="user.initials">A</span>
+                    </div>
+                </div>
+            </header>
+            <!-- @END_COMPONENT: Header -->
+
+            <!-- @COMPONENT: StatsOverview -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-card p-6 rounded-lg border border-border">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-tasks text-primary text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold text-foreground" data-bind="stats.completedProjects">12</p>
+                            <p class="text-sm text-muted-foreground">Projects Completed</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-card p-6 rounded-lg border border-border">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-clock text-accent text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold text-foreground" data-bind="stats.learningHours">47</p>
+                            <p class="text-sm text-muted-foreground">Hours Learned</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-card p-6 rounded-lg border border-border">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-trophy text-green-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-bold text-foreground" data-bind="stats.skillLevel">8</p>
+                            <p class="text-sm text-muted-foreground">Skill Level</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: StatsOverview -->
+
+            <!-- @COMPONENT: AIRecommendations -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center space-x-3">
+                        <h3 class="text-2xl font-bold text-foreground">AI-Curated Projects for You</h3>
+                        <div class="ai-badge px-3 py-1 rounded-full">
+                            <span class="text-white text-xs font-medium flex items-center space-x-1">
+                                <i class="fas fa-robot"></i>
+                                <span>AI Powered</span>
+                            </span>
+                        </div>
+                    </div>
+                    <button class="text-primary hover:text-primary/80 text-sm font-medium flex items-center space-x-1">
+                        <span>Refresh Recommendations</span>
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+
+                <!-- @MAP: recommendedProjects.map(project => ( -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                    <!-- Project Card 1 -->
+                    <div class="bg-card rounded-lg border border-border p-6 hover:shadow-lg transition-shadow cursor-pointer group" data-mock="true">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <i class="fab fa-react text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-foreground">Build a Task Manager App</h4>
+                                    <p class="text-sm text-muted-foreground">React • Beginner</p>
+                                </div>
+                            </div>
+                            <div class="text-accent text-xs font-medium bg-accent/10 px-2 py-1 rounded">
+                                Match: 94%
+                            </div>
+                        </div>
+                        
+                        <p class="text-sm text-muted-foreground mb-4">Create a full-featured task management application with drag-and-drop functionality, user authentication, and data persistence.</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="skill-tag text-xs px-2 py-1 rounded-full text-muted-foreground">React Hooks</span>
+                            <span class="skill-tag text-xs px-2 py-1 rounded-full text-muted-foreground">CSS Grid</span>
+                            <span class="skill-tag text-xs px-2 py-1 rounded-full text-muted-foreground">Local Storage</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4 text-sm text-muted-foreground">
+                                <span><i class="fas fa-clock mr-1"></i>2-3 days</span>
+                                <span><i class="fas fa-signal mr-1"></i>Beginner</span>
+                            </div>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm hover:opacity-90 transition-opacity" data-event="click:startProject">
+                                Start Project
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 2 -->
+                    <div class="bg-card rounded-lg border border-border p-6 hover:shadow-lg transition-shadow cursor-pointer group" data-mock="true">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <i class="fab fa-python text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-foreground">Data Analysis Dashboard</h4>
+                                    <p class="text-sm text-muted-foreground">Python • Intermediate</p>
+                                </div>
+                            </div>
+                            <div class="text-accent text-xs font-medium bg-accent/10 px-2 py-1 rounded">
+                                Match: 87%
+                            </div>
+                        </div>
+                        
+                        <p class="text-sm text-muted-foreground mb-4">Build an interactive dashboard using Python and Streamlit to visualize and analyze real-world datasets with machine learning insights.</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="skill-tag text-xs px-2 py-1 rounded-full text-muted-foreground">Pandas</span>
+                            <span class="skill-tag text-xs px-2 py-1 rounded-full text-muted-foreground">Streamlit</span>
+                            <span class="skill-tag text-xs px-2 py-1 rounded-full text-muted-foreground">Matplotlib</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4 text-sm text-muted-foreground">
+                                <span><i class="fas fa-clock mr-1"></i>4-5 days</span>
+                                <span><i class="fas fa-signal mr-1"></i>Intermediate</span>
+                            </div>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm hover:opacity-90 transition-opacity" data-event="click:startProject">
+                                Start Project
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 3 -->
+                    <div class="bg-card rounded-lg border border-border p-6 hover:shadow-lg transition-shadow cursor-pointer group" data-mock="true">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-mobile-alt text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-foreground">Mobile Weather App</h4>
+                                    <p class="text-sm text-muted-foreground">React Native • Beginner</p>
+                                </div>
+                            </div>
+                            <div class="text-accent text-xs font-medium bg-accent/10 px-2 py-1 rounded">
+                                Match: 91%
+                            </div>
+                        </div>
+                        
+                        <p class="text-sm text-muted-foreground mb-4">Develop a cross-platform mobile weather application with real-time data, location services, and beautiful animations.</p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="skill-tag text-xs px-2 py-1 rounded-full text-muted-foreground">React Native</span>
+                            <span class="skill-tag text-xs px-2 py-1 rounded-full text-muted-foreground">API Integration</span>
+                            <span class="skill-tag text-xs px-2 py-1 rounded-full text-muted-foreground">Geolocation</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4 text-sm text-muted-foreground">
+                                <span><i class="fas fa-clock mr-1"></i>3-4 days</span>
+                                <span><i class="fas fa-signal mr-1"></i>Beginner</span>
+                            </div>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm hover:opacity-90 transition-opacity" data-event="click:startProject">
+                                Start Project
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+            <!-- @END_COMPONENT: AIRecommendations -->
+
+            <!-- @COMPONENT: CurrentProjects -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-foreground mb-6">Continue Learning</h3>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Active Project 1 -->
+                    <div class="bg-card rounded-lg border border-border p-6" data-mock="true">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                                    <i class="fab fa-js-square text-orange-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-foreground">E-commerce Website</h4>
+                                    <p class="text-sm text-muted-foreground">JavaScript • In Progress</p>
+                                </div>
+                            </div>
+                            <span class="text-xs text-green-600 bg-green-100 px-2 py-1 rounded-full">75% Complete</span>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-muted-foreground">Progress</span>
+                                <span class="text-sm font-medium text-foreground">3 of 4 modules</span>
+                            </div>
+                            <div class="w-full bg-muted rounded-full h-2">
+                                <div class="progress-bar h-2 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full bg-primary text-primary-foreground py-2 rounded-md hover:opacity-90 transition-opacity" data-event="click:continueProject">
+                            Continue Project
+                        </button>
+                    </div>
+
+                    <!-- Active Project 2 -->
+                    <div class="bg-card rounded-lg border border-border p-6" data-mock="true">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-database text-indigo-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-foreground">API Design Workshop</h4>
+                                    <p class="text-sm text-muted-foreground">Node.js • In Progress</p>
+                                </div>
+                            </div>
+                            <span class="text-xs text-blue-600 bg-blue-100 px-2 py-1 rounded-full">40% Complete</span>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-muted-foreground">Progress</span>
+                                <span class="text-sm font-medium text-foreground">2 of 5 modules</span>
+                            </div>
+                            <div class="w-full bg-muted rounded-full h-2">
+                                <div class="progress-bar h-2 rounded-full" style="width: 40%"></div>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full bg-primary text-primary-foreground py-2 rounded-md hover:opacity-90 transition-opacity" data-event="click:continueProject">
+                            Continue Project
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: CurrentProjects -->
+
+            <!-- @COMPONENT: SkillAssessment -->
+            <div class="bg-card rounded-lg border border-border p-6 mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-foreground">Skill Assessment</h3>
+                        <p class="text-muted-foreground text-sm mt-1">Help us improve your recommendations</p>
+                    </div>
+                    <div class="ai-badge px-3 py-1 rounded-full">
+                        <span class="text-white text-xs font-medium flex items-center space-x-1">
+                            <i class="fas fa-brain"></i>
+                            <span>AI Enhanced</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Sample Assessment Question -->
+                    <div class="p-4 bg-muted rounded-lg" data-mock="true">
+                        <h4 class="font-medium text-foreground mb-3">How comfortable are you with React state management?</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="react-state" value="beginner" class="text-primary focus:ring-primary">
+                                <span class="text-sm text-foreground">Beginner - Just starting with useState</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="react-state" value="intermediate" class="text-primary focus:ring-primary" checked>
+                                <span class="text-sm text-foreground">Intermediate - Comfortable with hooks and context</span>
+                            </label>
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="radio" name="react-state" value="advanced" class="text-primary focus:ring-primary">
+                                <span class="text-sm text-foreground">Advanced - Using Redux, Zustand, or similar</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-muted-foreground">
+                            Question 2 of 6 • <span data-bind="assessment.progress">33%</span> complete
+                        </div>
+                        <div class="space-x-3">
+                            <button class="px-4 py-2 text-muted-foreground hover:text-foreground transition-colors">
+                                Skip
+                            </button>
+                            <button class="bg-primary text-primary-foreground px-6 py-2 rounded-md hover:opacity-90 transition-opacity" data-event="click:nextQuestion">
+                                Next
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: SkillAssessment -->
+
+            <!-- @COMPONENT: LearningPath -->
+            <div class="bg-card rounded-lg border border-border p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-bold text-foreground">Your Learning Path</h3>
+                    <button class="text-primary hover:text-primary/80 text-sm font-medium">
+                        Customize Path
+                    </button>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- @MAP: learningPath.map(step => ( -->
+                    <!-- Completed Step -->
+                    <div class="flex items-center space-x-4" data-mock="true">
+                        <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-check text-white text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-medium text-foreground">JavaScript Fundamentals</h4>
+                            <p class="text-sm text-muted-foreground">Variables, functions, and control structures</p>
+                        </div>
+                        <span class="text-sm text-green-600 font-medium">Completed</span>
+                    </div>
+
+                    <!-- Current Step -->
+                    <div class="flex items-center space-x-4" data-mock="true">
+                        <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+                            <span class="text-primary-foreground text-sm font-bold">2</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-medium text-foreground">React Components & Props</h4>
+                            <p class="text-sm text-muted-foreground">Building reusable components and passing data</p>
+                            <div class="mt-2">
+                                <div class="w-full bg-muted rounded-full h-1.5">
+                                    <div class="bg-primary h-1.5 rounded-full" style="width: 60%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="text-sm text-primary font-medium">In Progress</span>
+                    </div>
+
+                    <!-- Future Steps -->
+                    <div class="flex items-center space-x-4" data-mock="true">
+                        <div class="w-8 h-8 bg-muted rounded-full flex items-center justify-center flex-shrink-0">
+                            <span class="text-muted-foreground text-sm font-bold">3</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-medium text-muted-foreground">State Management & Hooks</h4>
+                            <p class="text-sm text-muted-foreground">Managing component state and side effects</p>
+                        </div>
+                        <span class="text-sm text-muted-foreground">Upcoming</span>
+                    </div>
+
+                    <div class="flex items-center space-x-4" data-mock="true">
+                        <div class="w-8 h-8 bg-muted rounded-full flex items-center justify-center flex-shrink-0">
+                            <span class="text-muted-foreground text-sm font-bold">4</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-medium text-muted-foreground">Full Stack Project</h4>
+                            <p class="text-sm text-muted-foreground">Combining frontend and backend skills</p>
+                        </div>
+                        <span class="text-sm text-muted-foreground">Upcoming</span>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+            <!-- @END_COMPONENT: LearningPath -->
+        </main>
+        <!-- @END_COMPONENT: MainContent -->
+    </div>
+    <!-- @END_COMPONENT: MainLayout -->
+
+    <!-- @COMPONENT: ProjectModal -->
+    <!-- @STATE: isProjectModalOpen:boolean = false -->
+    <div id="projectModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden" data-implementation="Modal component with project details">
+        <div class="bg-card rounded-lg max-w-2xl w-full mx-4 p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-xl font-bold text-foreground">Project Details</h3>
+                <button class="text-muted-foreground hover:text-foreground" data-event="click:closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <h4 class="font-medium text-foreground mb-2">Learning Objectives</h4>
+                    <ul class="space-y-1 text-sm text-muted-foreground">
+                        <li>• Understand React component lifecycle</li>
+                        <li>• Implement state management patterns</li>
+                        <li>• Practice responsive design principles</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-medium text-foreground mb-2">Prerequisites</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag text-xs px-2 py-1 rounded-full text-muted-foreground">HTML/CSS Basics</span>
+                        <span class="skill-tag text-xs px-2 py-1 rounded-full text-muted-foreground">JavaScript ES6+</span>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-3 pt-4">
+                    <button class="flex-1 bg-primary text-primary-foreground py-2 rounded-md hover:opacity-90 transition-opacity" data-event="click:startProject">
+                        Start Project
+                    </button>
+                    <button class="px-6 py-2 border border-border rounded-md text-foreground hover:bg-muted transition-colors" data-event="click:saveForLater">
+                        Save for Later
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: ProjectModal -->
+
+    <script>
+    // TODO: Implement business logic, API calls, and state management
+    // Minimal interaction for demo purposes only
+    (function() {
+        // Modal functionality
+        const modal = document.getElementById('projectModal');
+        const startButtons = document.querySelectorAll('[data-event*="startProject"]');
+        const closeButton = modal.querySelector('[data-event*="closeModal"]');
+        
+        startButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                modal.classList.remove('hidden');
+            });
+        });
+        
+        if (closeButton) {
+            closeButton.addEventListener('click', () => {
+                modal.classList.add('hidden');
+            });
+        }
+        
+        // Close modal on backdrop click
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.add('hidden');
+            }
+        });
+        
+        // Assessment progression demo
+        const nextButton = document.querySelector('[data-event*="nextQuestion"]');
+        if (nextButton) {
+            nextButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                // TODO: Implement assessment logic and recommendation updates
+                alert('Assessment progress saved! AI will update your recommendations.');
+            });
+        }
+    })();
+    </script>
+</body>
+</html>
